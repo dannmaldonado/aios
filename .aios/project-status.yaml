@@ -1,0 +1,21 @@
+status:
+  branch: main
+  modifiedFiles:
+    - package-lock.json
+    - packages/aios-pro-cli/bin/aios-pro.js
+    - .aios/notifications/
+    - .aios/project-status.yaml
+    - tests/fixtures/test-project-locks/
+  modifiedFilesTotalCount: 5
+  recentCommits:
+    - 'fix: v4.0.4 release - include all hooks + fix CLI references'
+    - >-
+      fix(installer): include .claude/hooks in npm package and improve dep
+      install feedback [Story INS-1] (#141)
+  currentEpic: null
+  currentStory: null
+  lastUpdate: '2026-02-17T02:47:56.249Z'
+  isGitRepo: true
+timestamp: 1771296476250
+ttl: 60
+gitFingerprint: 1770987942441.9653:1770991709945.7842

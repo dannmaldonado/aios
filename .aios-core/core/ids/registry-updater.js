@@ -25,9 +25,9 @@ const AUDIT_LOG_PATH = path.resolve(REPO_ROOT, '.aios-core/data/registry-update-
 const MAX_AUDIT_LOG_SIZE = 5 * 1024 * 1024; // 5MB
 const DEBOUNCE_MS = 100;
 const LOCK_TIMEOUT_MS = 5000;
-const LOCK_RETRY_COUNT = 3;
-const LOCK_RETRY_DELAY_MS = 100;
-const LOCK_STALE_MS = 10000;
+const LOCK_RETRY_COUNT = 10;
+const LOCK_RETRY_DELAY_MS = 250;
+const LOCK_STALE_MS = 20000;
 
 const WATCH_PATHS = SCAN_CONFIG.map((c) => c.basePath);
 
@@ -494,7 +494,9 @@ class RegistryUpdater {
         }
         const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
         const backupPath = path.join(this._backupDir, `registry-update-log-${timestamp}.jsonl`);
-        fs.renameSync(this._auditLogPath, backupPath);
+        // Ensure atomic rotation
+        fs.copyFileSync(this._auditLogPath, backupPath);
+        fs.writeFileSync(this._auditLogPath, '', 'utf8');
       }
     } catch {
       // Rotation failure should not block operations

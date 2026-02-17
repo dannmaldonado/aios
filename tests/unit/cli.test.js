@@ -58,7 +58,7 @@ describe('CLI Entry Point', () => {
       child.on('close', (code) => {
         expect(code).toBe(0);
         expect(output).toContain('USAGE');
-        expect(output).toContain('npx @synkra/aios-core');
+        expect(output).toContain('npx aios-core@latest');
         done();
       });
     });
@@ -120,7 +120,7 @@ describe('CLI Entry Point', () => {
     it('should have proper shebang for cross-platform compatibility', () => {
       const cliPath = path.join(__dirname, '../../bin/aios.js');
       const cliContent = fs.readFileSync(cliPath, 'utf8');
-      
+
       expect(cliContent.startsWith('#!/usr/bin/env node')).toBe(true);
     });
   });

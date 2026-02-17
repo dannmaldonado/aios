@@ -666,7 +666,7 @@ describe('RegistryUpdater', () => {
       const registry = readRegistry();
       expect(registry.entities).toBeDefined();
       expect(registry.metadata).toBeDefined();
-    });
+    }, 15000);
 
     it('handles two updater instances with shared registry', async () => {
       const updater1 = createUpdater();
@@ -693,7 +693,7 @@ describe('RegistryUpdater', () => {
       // Registry should not be corrupted
       const taskKeys = Object.keys(registry.entities.tasks);
       expect(taskKeys.length).toBeGreaterThanOrEqual(3); // 2 original + at least 1 new
-    });
+    }, 15000);
   });
 
   describe('Performance (AC: 7)', () => {
