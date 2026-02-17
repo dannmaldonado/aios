@@ -1,0 +1,13 @@
+name: marketing
+description: Squad focused on copywriting, marketing strategy, and conversion optimization.
+version: 1.0.0
+authors:
+  - Antigravity
+agents:
+  - copymaster
+tasks: []
+workflows: []
+checklists: []
+templates: []
+data: []
+scripts: []
